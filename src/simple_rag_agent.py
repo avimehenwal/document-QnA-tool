@@ -13,15 +13,13 @@ Notes:
 
 import glob
 from pathlib import Path
+from langchain_community.document_loaders import PyMuPDFLoader
 
-from langchain.document_loaders import PyPDFLoader
-from langchain_community.document_loaders. import CSVLoader
-
-from langchain.text_splitter import CharacterTextSplitter
-from langchain.embeddings import SentenceTransformerEmbeddings
-from langchain.vectorstores import Chroma
-from langchain.chains import RetrievalQA
-from langchain import OpenAI
+# from langchain.text_splitter import CharacterTextSplitter
+# from langchain.embeddings import SentenceTransformerEmbeddings
+# from langchain.vectorstores import Chroma
+# from langchain.chains import RetrievalQA
+# from langchain import OpenAI
 
 
 # knowledge path
