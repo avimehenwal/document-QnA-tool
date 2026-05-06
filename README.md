@@ -10,6 +10,7 @@ Requirements:
 - LangChain
 - ChromaDB
 - Poetry - discardeed due to torch installation issues, see [Issues Faced](#issues-faced)
+- Local LLM ai/gpt-oss 
 
 
 ### Activating Python Virtual Environment
@@ -36,10 +37,13 @@ python src/main.py
 Below is a high-level design diagram for the Document-QnA Tool:
 
 ```mermaid
-graph TD
-    A[User] -->|Activates| B[Python Virtual Environment]
-    B -->|Runs| C[Document-QnA Tool]
-    C -->|Processes| D[Documents]
-    D -->|Generates| E[Answers]
-    E -->|Returns| A[User]
+graph LR
+    User[User] -->|Asks| Query[Query]
+    Query --> Retriever[Retriever\n(ChromaDB)]
+    Retriever --> VectorDB[Vector DB\n(Chroma)]
+    VectorDB -->|Returns| Retrieved[Retrieved Documents]
+    Retrieved --> LLM[LLM\n(Generative Model)]
+    LLM -->|Generates| Answer[Answer]
+    Answer -->|Returns| User
+    Documents[Documents] -->|Ingest & Embed| VectorDB
 ```
