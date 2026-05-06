@@ -42,7 +42,7 @@ graph LR
     Query --> Retriever[Retriever\n(ChromaDB)]
     Retriever --> VectorDB[Vector DB\n(Chroma)]
     VectorDB -->|Returns| Retrieved[Retrieved Documents]
-    Retrieved --> LLM[LLM\n(Generative Model)]
+    Retrieved --> LLM[LLM(Generative Model)]
     LLM -->|Generates| Answer[Answer]
     Answer -->|Returns| User
     Documents[Documents] -->|Ingest & Embed| VectorDB
