@@ -2,6 +2,16 @@
 
 ## Setup
 
+Requirements:
+- Python 3.x
+
+## Technologies Used
+- Python 3.x
+- LangChain
+- ChromaDB
+- Poetry - discardeed due to torch installation issues, see [Issues Faced](#issues-faced)
+
+
 ### Activating Python Virtual Environment
 1. Navigate to the project directory:
 2. Activate the virtual environment:
@@ -15,17 +25,12 @@ source venv/bin/activate
 2. Run the main script:
 
 ```bash
-poetry run python src/simple_rag_agent.py
+python src/main.py
 ```
 
 ## Demo
 
-
-## Technologies Used
-- Python 3.x
-- LangChain
-- ChromaDB
-- Poetry
+![Demo](./assets/demo.png)
 
 ## High-Level Design
 Below is a high-level design diagram for the Document-QnA Tool:

@@ -151,35 +151,51 @@ question_answer_chain = create_stuff_documents_chain(model, prompt)
 rag_chain = create_retrieval_chain(retriever, question_answer_chain)
 
 
+def ask(query: str, show_sources: bool = True):
+    """Run a question through the RAG chain and print a formatted answer."""
+    result = rag_chain.invoke({"input": query})
+
+    print("Answer:\n", result["answer"])
+    print("\n" + "="*60)
+    print("SOURCES & CITATIONS:")
+    print("="*60)
+
+    seen = set()
+    for i, doc in enumerate(result["context"]):
+        source = doc.metadata.get("source", "unknown")
+        page = doc.metadata.get("page", None)
+        key = (source, page)
+        if key not in seen:
+            seen.add(key)
+            filename = Path(source).name
+            print(f"\n[{len(seen)}] File: {filename}")
+            # Convert 0-indexed page to 1-indexed when possible.
+            if isinstance(page, int):
+                page_no = page + 1
+            else:
+                try:
+                    page_no = int(page) + 1
+                except Exception:
+                    page_no = "?"
+            print(f"    Page: {page_no}")
+            print(f"    Path: {source}")
+            print(f"    Excerpt: {doc.page_content[:200].strip()}...")
 
 
-# Example query
-query = "What are the main causes and treatments of Parkinson's disease?"
-# result = rag_chain.invoke({"query": query})
-result = rag_chain.invoke({"input": query})
+print("🔍 Interactive RAG Q&A — type 'quit' to exit\n")
+while True:
+    question = input("Your question: ").strip()
+    if not question:
+        exit(0)
 
-print("Answer:\n", result["answer"])
-print("\n" + "="*60)
-print("SOURCES & CITATIONS:")
-print("="*60)
+    if question.lower() in ("quit", "exit", "q"):
+        print("👋 Goodbye!")
+        break
+    print()
+    ask(question)
+    print()
 
-seen = set()
-for i, doc in enumerate(result["context"]):
-    source = doc.metadata.get("source", "unknown")
-    page = doc.metadata.get("page", None)
-    key = (source, page)
-    if key not in seen:
-        seen.add(key)
-        filename = Path(source).name
-        print(f"\n[{len(seen)}] File: {filename}")
-        # Convert 0-indexed page to 1-indexed when possible.
-        if isinstance(page, int):
-            page_no = page + 1
-        else:
-            try:
-                page_no = int(page) + 1
-            except Exception:
-                page_no = "?"
-        print(f"    Page: {page_no}")
-        print(f"    Path: {source}")
-        print(f"    Excerpt: {doc.page_content[:200].strip()}...")
+
+# What is the main topic of these documents?
+# What are the main causes and treatments of Parkinson's disease?
+# What are neuro‑degenerative diseases?
