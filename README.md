@@ -38,12 +38,12 @@ Below is a high-level design diagram for the Document-QnA Tool:
 
 ```mermaid
 graph LR
-    User[User] -->|Asks| Query[Query]
-    Query --> Retriever[Retriever\n(ChromaDB)]
-    Retriever --> VectorDB[Vector DB\n(Chroma)]
-    VectorDB -->|Returns| Retrieved[Retrieved Documents]
-    Retrieved --> LLM[LLM(Generative Model)]
-    LLM -->|Generates| Answer[Answer]
+    User["User"] -->|Asks| Query["Query"]
+    Query --> Retriever["Retriever (ChromaDB)"]
+    Retriever --> VectorDB["Vector DB (Chroma)"]
+    Documents["Documents"] -->|Ingest & Embed| VectorDB
+    VectorDB -->|Returns| Retrieved["Retrieved Documents"]
+    Retrieved --> LLM["LLM (Generative Model)"]
+    LLM -->|Generates| Answer["Answer"]
     Answer -->|Returns| User
-    Documents[Documents] -->|Ingest & Embed| VectorDB
 ```
